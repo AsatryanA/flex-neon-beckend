@@ -1,0 +1,24 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/flexneon
+    username: postgres
+    password: postgres
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
+
+app:
+  jwt:
+    secret: YourSuperSecretKeyForJWTTokenGenerationMustBeAtLeast256BitsLong!!
+    expiration-ms: 86400000
+  google:
+    client-id: 644748283483-qbef5du3mrdbmpdmte6aoslb5cu0iu5b.apps.googleusercontent.com
+
+server:
+  port: 8080
