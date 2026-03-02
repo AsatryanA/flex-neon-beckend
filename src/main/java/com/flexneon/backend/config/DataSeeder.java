@@ -9,6 +9,8 @@ import org.springframework.context.annotation.Profile;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
 
+import java.util.Arrays;
+
 @Component
 @RequiredArgsConstructor
 @Slf4j
@@ -129,9 +131,7 @@ public class DataSeeder implements CommandLineRunner {
                 .displayOrder(3).active(true).build()
         };
 
-        for (Feature feature : features) {
-            featureRepository.save(feature);
-        }
+        featureRepository.saveAll(Arrays.asList(features));
         log.info("Seeded {} features", features.length);
     }
 
@@ -143,9 +143,7 @@ public class DataSeeder implements CommandLineRunner {
             ShowcaseItem.builder().title("Let's Party").color("green").displayOrder(3).active(true).build()
         };
 
-        for (ShowcaseItem item : items) {
-            showcaseItemRepository.save(item);
-        }
+        showcaseItemRepository.saveAll(Arrays.asList(items));
         log.info("Seeded {} showcase items", items.length);
     }
 
@@ -177,9 +175,7 @@ public class DataSeeder implements CommandLineRunner {
                 .displayOrder(5).active(true).build()
         };
 
-        for (PortfolioItem item : items) {
-            portfolioItemRepository.save(item);
-        }
+        portfolioItemRepository.saveAll(Arrays.asList(items));
         log.info("Seeded {} portfolio items", items.length);
     }
 
@@ -191,9 +187,7 @@ public class DataSeeder implements CommandLineRunner {
             TeamMember.builder().name("Alex Martinez").role("Installation Expert").emoji("⚡").displayOrder(3).active(true).build()
         };
 
-        for (TeamMember member : members) {
-            teamMemberRepository.save(member);
-        }
+        teamMemberRepository.saveAll(Arrays.asList(members));
         log.info("Seeded {} team members", members.length);
     }
 
@@ -213,9 +207,7 @@ public class DataSeeder implements CommandLineRunner {
                 .displayOrder(3).active(true).build()
         };
 
-        for (CompanyValue value : values) {
-            companyValueRepository.save(value);
-        }
+        companyValueRepository.saveAll(Arrays.asList(values));
         log.info("Seeded {} company values", values.length);
     }
 
@@ -227,9 +219,7 @@ public class DataSeeder implements CommandLineRunner {
             Stat.builder().number("5★").label("Average Rating").displayOrder(3).build()
         };
 
-        for (Stat stat : stats) {
-            statRepository.save(stat);
-        }
+        statRepository.saveAll(Arrays.asList(stats));
         log.info("Seeded {} stats", stats.length);
     }
 
@@ -246,9 +236,7 @@ public class DataSeeder implements CommandLineRunner {
                 .displayOrder(2).active(true).build()
         };
 
-        for (ContactInfo contact : contacts) {
-            contactInfoRepository.save(contact);
-        }
+        contactInfoRepository.saveAll(Arrays.asList(contacts));
         log.info("Seeded {} contact info items", contacts.length);
     }
 
@@ -268,9 +256,7 @@ public class DataSeeder implements CommandLineRunner {
                 .displayOrder(3).active(true).build()
         };
 
-        for (FAQ faq : faqs) {
-            faqRepository.save(faq);
-        }
+        faqRepository.saveAll(Arrays.asList(faqs));
         log.info("Seeded {} FAQs", faqs.length);
     }
 
@@ -290,9 +276,7 @@ public class DataSeeder implements CommandLineRunner {
                 .color("pink").popular(false).displayOrder(2).active(true).build()
         };
 
-        for (RentalPackage pkg : packages) {
-            rentalPackageRepository.save(pkg);
-        }
+        rentalPackageRepository.saveAll(Arrays.asList(packages));
         log.info("Seeded {} rental packages", packages.length);
     }
 
@@ -312,9 +296,7 @@ public class DataSeeder implements CommandLineRunner {
                 .displayOrder(3).active(true).build()
         };
 
-        for (Occasion occasion : occasions) {
-            occasionRepository.save(occasion);
-        }
+        occasionRepository.saveAll(Arrays.asList(occasions));
         log.info("Seeded {} occasions", occasions.length);
     }
 
@@ -337,9 +319,7 @@ public class DataSeeder implements CommandLineRunner {
                 .type(SiteSettings.SettingType.STRING).build()
         };
 
-        for (SiteSettings setting : settings) {
-            siteSettingsRepository.save(setting);
-        }
+        siteSettingsRepository.saveAll(Arrays.asList(settings));
         log.info("Seeded {} site settings", settings.length);
     }
 }

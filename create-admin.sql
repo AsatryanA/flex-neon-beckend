@@ -1,4 +1,4 @@
--- Create admin user for FlexNeon
+    -- Create admin user for FlexNeon
 -- Password is 'admin123' (BCrypt encoded)
 -- This will delete the old admin user and create a new one with the correct password
 

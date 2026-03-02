@@ -158,7 +158,6 @@ public class GlobalExceptionHandler {
 
     @ExceptionHandler(BadCredentialsException.class)
     public ResponseEntity<ErrorResponse> handleBadCredentials(
-            BadCredentialsException ex,
             HttpServletRequest request) {
         log.error("Bad credentials attempt");
 

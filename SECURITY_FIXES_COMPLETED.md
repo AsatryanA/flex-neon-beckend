@@ -225,15 +225,15 @@
 
 - [ ] Configure CORS for your frontend domain:
   ```java
-  @Bean
-  public CorsConfigurationSource corsConfigurationSource() {
-      CorsConfiguration configuration = new CorsConfiguration();
-      configuration.setAllowedOrigins(Arrays.asList("https://yourdomain.com"));
-      configuration.setAllowedMethods(Arrays.asList("GET", "POST", "PUT", "DELETE"));
-      configuration.setAllowCredentials(true);
-      // ... configure
-  }
-  ```
+@Bean
+public CorsConfigurationSource corsConfigurationSource() {
+    CorsConfiguration configuration = new CorsConfiguration();
+    configuration.setAllowedOrigins(List.of("https://yourdomain.com"));
+    configuration.setAllowedMethods(Arrays.asList("GET", "POST", "PUT", "DELETE"));
+    configuration.setAllowCredentials(true);
+    // ... configure
+}
+```
 
 - [ ] Test all critical endpoints with Postman/curl
 
