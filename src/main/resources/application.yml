@@ -1,8 +1,8 @@
 spring:
   datasource:
-    url: jdbc:postgresql://localhost:5432/flexneon
-    username: postgres
-    password: postgres
+    url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/flexneon}
+    username: ${DATABASE_USERNAME:postgres}
+    password: ${DATABASE_PASSWORD:postgres}
     driver-class-name: org.postgresql.Driver
   jpa:
     hibernate:
@@ -12,13 +12,45 @@ spring:
       hibernate:
         dialect: org.hibernate.dialect.PostgreSQLDialect
         format_sql: true
-
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 10MB
 app:
+  public-base-url: ${APP_PUBLIC_BASE_URL:http://localhost:8080}
   jwt:
-    secret: YourSuperSecretKeyForJWTTokenGenerationMustBeAtLeast256BitsLong!!
-    expiration-ms: 86400000
+    # DEV ONLY: In production, set JWT_SECRET environment variable
+    # Generate using: openssl rand -base64 32
+    secret: ${JWT_SECRET:YourSuperSecretKeyForJWTTokenGenerationMustBeAtLeast256BitsLong!!}
+    expiration-ms: ${JWT_EXPIRATION_MS:86400000}
   google:
-    client-id: 644748283483-qbef5du3mrdbmpdmte6aoslb5cu0iu5b.apps.googleusercontent.com
+    # DEV ONLY: In production, set GOOGLE_CLIENT_ID environment variable
+    client-id: ${GOOGLE_CLIENT_ID:644748283483-qbef5du3mrdbmpdmte6aoslb5cu0iu5b.apps.googleusercontent.com}
+  minio:
+    endpoint: ${MINIO_ENDPOINT:http://localhost:9100}
+    # DEV ONLY: In production, set MINIO credentials via environment variables
+    access-key: ${MINIO_ACCESS_KEY:minioadmin}
+    secret-key: ${MINIO_SECRET_KEY:minioadmin}
+    bucket: ${MINIO_BUCKET:flexportfolio}
 
 server:
   port: 8080
+
+logging:
+  level:
+    root: INFO
+    com.flexneon.backend: INFO
+    org.springframework.web: INFO
+    org.springframework.security: INFO
+    org.hibernate.SQL: INFO
+    org.hibernate.type.descriptor.sql.BasicBinder: INFO
+    io.minio: INFO
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} - %msg%n"
+    file: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
+  file:
+    name: logs/flexneon-backend.log
+  logback:
+    rollingpolicy:
+      max-file-size: 10MB
+      max-history: 30
