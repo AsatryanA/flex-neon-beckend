@@ -14,4 +14,5 @@ public class UserInfoResponse {
     private String name;
     private AuthProvider provider;
     private String role;
+    private String language;
 }

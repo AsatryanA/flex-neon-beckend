@@ -48,4 +48,14 @@ public class AuthController {
         UserInfoResponse userInfo = authService.getCurrentUser(userDetails.getId());
         return ResponseEntity.ok(userInfo);
     }
+
+    @PatchMapping("/language")
+    public ResponseEntity<UserInfoResponse> updateLanguage(
+            @AuthenticationPrincipal CustomUserDetails userDetails,
+            @Valid @RequestBody UpdateLanguageRequest request
+    ) {
+        log.info("Updating language preference for user ID: {}", userDetails.getId());
+        UserInfoResponse userInfo = authService.updateLanguage(userDetails.getId(), request.getLanguage());
+        return ResponseEntity.ok(userInfo);
+    }
 }

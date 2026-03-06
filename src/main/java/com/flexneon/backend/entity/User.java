@@ -39,6 +39,10 @@ public class User {
     @Builder.Default
     private String role = "USER";
 
+    @Column(nullable = false, length = 5, columnDefinition = "varchar(5) default 'en'")
+    @Builder.Default
+    private String language = "en";
+
     @CreationTimestamp
     @Column(name = "created_at", updatable = false)
     private LocalDateTime createdAt;

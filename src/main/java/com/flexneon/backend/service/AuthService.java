@@ -15,6 +15,8 @@ import org.springframework.security.authentication.UsernamePasswordAuthenticatio
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
+import java.util.Locale;
+
 @Slf4j
 @Service
 @RequiredArgsConstructor
@@ -106,6 +108,15 @@ public class AuthService {
         return toUserInfo(user);
     }
 
+    public UserInfoResponse updateLanguage(Long userId, String language) {
+        User user = userRepository.findById(userId)
+                .orElseThrow(() -> new BadRequestException("User not found"));
+
+        user.setLanguage(language.toLowerCase(Locale.ROOT));
+        user = userRepository.save(user);
+        return toUserInfo(user);
+    }
+
     private UserInfoResponse toUserInfo(User user) {
         return UserInfoResponse.builder()
                 .id(user.getId())
@@ -113,6 +124,7 @@ public class AuthService {
                 .name(user.getName())
                 .provider(user.getProvider())
                 .role(user.getRole())
+                .language(user.getLanguage())
                 .build();
     }
 }

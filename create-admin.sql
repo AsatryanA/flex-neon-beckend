@@ -4,13 +4,14 @@
 
 DELETE FROM users WHERE email = 'admin@flexneon.com';
 
-INSERT INTO users (email, password, name, provider, role, created_at, updated_at)
+INSERT INTO users (email, password, name, provider, role, language, created_at, updated_at)
 VALUES (
     'admin@flexneon.com',
     '$2a$10$N9qo8uLOickgx2ZMRZoMye1J8JZwFB2LZFLCnb7LU5JGh7FqJ/Jqa', -- BCrypt hash for 'admin123'
     'Admin User',
     'LOCAL',
     'ADMIN',
+    'en',
     CURRENT_TIMESTAMP,
     CURRENT_TIMESTAMP
 );
